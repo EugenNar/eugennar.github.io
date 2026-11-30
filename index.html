@@ -115,6 +115,16 @@ h1 { font-weight: 500; font-size: clamp(2.75rem, 6.6vw, 6rem); line-height: .96;
 .window { width: var(--w, 70%); border-radius: 10px; overflow: hidden; background: #FFFFFF; }
 .sheet { width: var(--w, 66%); border-radius: 6px; overflow: hidden; background: #FFFFFF; }
 .down { margin-top: clamp(20px, 3.4vw, 52px); }
+/* two phones that share a plate and run off its lower edge */
+.stage.two { --pw: clamp(120px, 15vw, 224px); gap: clamp(12px, 2vw, 32px); }
+/* a call: the line of the call as a card, the Dynamic Island as a strip laid over its corner */
+.stage.call { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding-bottom: clamp(28px, 4.4vw, 68px); }
+.stage.call .window { --w: 76%; border-radius: clamp(12px, 1.6vw, 22px); }
+.strip { width: 62%; margin: -5% 0 0 34%; border-radius: clamp(10px, 1.2vw, 16px); overflow: hidden; background: var(--bezel); color: var(--bg); }
+/* a foldable phone, folded and open: both stand at one height */
+.stage.folds { --fh: clamp(200px, 27vw, 396px); align-items: center; padding-bottom: clamp(28px, 4.4vw, 68px); }
+.fold { height: var(--fh); padding: calc(var(--fh) * .014); border-radius: calc(var(--fh) * .078); background: var(--bezel); color: var(--bg); }
+.fold img { height: 100%; width: auto; max-width: none; border-radius: calc(var(--fh) * .066); }
 figcaption { margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 32em; }
 figcaption b { color: var(--ink); font-weight: 500; }
 .shipped { white-space: nowrap; color: var(--ink); }
@@ -166,7 +176,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
 }
 @media (max-width: 899px) {
   :root { --pw: clamp(150px, 54vw, 260px); --h-wide: clamp(260px, 72vw, 500px); --h-pair: clamp(340px, 108vw, 560px); }
-  .stage.multi, .stage.three, .stage.four, .stage.duo { --pw: clamp(110px, 36vw, 180px); }
+  .stage.multi, .stage.three, .stage.four, .stage.duo, .stage.two { --pw: clamp(110px, 36vw, 180px); }
   .stage.multi .down { margin-top: 28px; }
   .stage.fill { height: auto; aspect-ratio: 1206 / 1311; }
   .stage.center { height: auto; padding-block: clamp(28px, 9vw, 44px); }
@@ -182,6 +192,8 @@ figcaption b { color: var(--ink); font-weight: 500; }
   .under { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .case-head, .note { grid-template-columns: minmax(0, 1fr); }
   .w7, .w6, .w5, .w4 { grid-column: span 12; }
+  .stage.folds { --fh: clamp(170px, 50vw, 330px); }
+  .fold.closed { display: none; }
   .stage.three .dev:nth-child(3), .stage.four .dev:nth-child(n+3) { display: none; }
   .window { width: 92%; }
   .cv-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -272,11 +284,11 @@ figcaption b { color: var(--ink); font-weight: 500; }
 
         <figure class="plate w7">
           <div class="stage three multi">
-            <span class="dev poster"><img src="img/lucie-store-1.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: AI for what matters." loading="lazy" decoding="async"></span>
-            <span class="dev poster down"><img src="img/lucie-store-5.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: Turn intentions into action." loading="lazy" decoding="async"></span>
-            <span class="dev poster"><img src="img/lucie-store-4.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: Helps at the right moment." loading="lazy" decoding="async"></span>
+            <span class="dev phone"><img src="img/lucie-nutrition-day.jpg" width="414" height="900" alt="Lucie on iPhone, the Nutrition tab: a ring with 740 kcal left for the day, protein, carbs and fat, and one card per meal." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/lucie-nutrition-meals.jpg" width="640" height="1391" alt="Lucie on iPhone: the day&#x27;s meals in detail, each dish with its weight and calories." loading="lazy" decoding="async"></span>
+            <span class="dev phone"><img src="img/lucie-nutrition-goal.jpg" width="640" height="1391" alt="Lucie on iPhone, the Daily goal page: lose, keep or gain weight, calories a day, and sliders for protein, carbs and fat." loading="lazy" decoding="async"></span>
           </div>
-          <figcaption><b>The App Store set.</b> Five screenshots built from the app's own components. Ten more sets followed for custom product pages.</figcaption>
+          <figcaption><b>Nutrition, rebuilt.</b> The day is one card, each meal is one card, and the daily goal is a page you can tune yourself. On iPhone and Mac. <span class="shipped">Shipped by me</span></figcaption>
         </figure>
         <figure class="plate w5">
           <div class="stage" style="--tint:var(--dark)">
@@ -292,8 +304,8 @@ figcaption b { color: var(--ink); font-weight: 500; }
             <ul>
               <li>A Reply button under Lucie's messages <span>iPhone, Mac</span></li>
               <li>Two-finger swipe goes back <span>Mac</span></li>
-              <li>One Tasks place for schedules, reminders and history <span>iPhone, Mac</span></li>
-              <li>The whole app adapted to the foldable iPhone Duo <span>iPhone</span></li>
+              <li>Ideas as one feed, with cards made for you <span>iPhone, Mac</span></li>
+              <li>Several Google or Microsoft services with one sign-in <span>iPhone, Mac</span></li>
               <li>A Lucie button in Control Center <span>iPhone</span></li>
               <li>Reorder the menu by drag, with no edit mode <span>iPhone</span></li>
             </ul>
@@ -301,15 +313,25 @@ figcaption b { color: var(--ink); font-weight: 500; }
         </div>
 
         <figure class="plate w6">
-          <div class="stage fill"><img src="img/lucie-restday.jpg" width="1206" height="1311" alt="Two App Store screens for Lucie set on a photo of a person reading in a park." loading="lazy" decoding="async"></div>
-          <figcaption><b>Rest day.</b> An App Store panorama: two screens on one photo, health data turned into one message.</figcaption>
+          <div class="stage two">
+            <span class="dev phone"><img src="img/lucie-tasks.jpg" width="640" height="1391" alt="Lucie on iPhone, the Tasks place: scheduled rituals and weekly and monthly reviews, with ideas for what to schedule next." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/lucie-task-result.jpg" width="640" height="1386" alt="Lucie on iPhone: the result of a scheduled task, flight prices to Lisbon, with the lowest fare and how it moved." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>One place for tasks.</b> What Lucie does on a schedule, your reminders, and the history of every run with its result. <span class="shipped">Shipped by me</span></figcaption>
         </figure>
         <figure class="plate w6">
-          <div class="stage multi">
-            <span class="dev poster"><img src="img/lucie-store-2.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: Understands your whole life." loading="lazy" decoding="async"></span>
-            <span class="dev poster down"><img src="img/lucie-store-3.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: See what Lucie can do." loading="lazy" decoding="async"></span>
+          <div class="stage call" style="--tint:#EEF3FE">
+            <span class="dev window"><img src="img/lucie-call-line.jpg" width="896" height="620" alt="A voice call in Lucie: a blue line that moves as Lucie speaks, the words &quot;Lucie is speaking, speak to interrupt&quot;, and the message field with mute and end call beside it." loading="lazy" decoding="async"></span>
+            <span class="dev strip"><img src="img/lucie-call-island.jpg" width="1206" height="190" alt="The iPhone status bar during a call with Lucie: the Dynamic Island shows the call and a sound wave." loading="lazy" decoding="async"></span>
           </div>
-          <figcaption><b>What Lucie knows, what Lucie does.</b> Two more screens from the same set.</figcaption>
+          <figcaption><b>A voice call in one line.</b> Lucie speaks, you interrupt. Leave the app and the call goes on, with its status in the Dynamic Island. <span class="shipped">Shipped by me</span></figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="stage folds">
+            <span class="dev fold closed"><img src="img/lucie-duo-folded.jpg" width="700" height="1018" alt="Lucie on a folded iPhone Duo: one column, with the clock and status in a rail on the right." loading="lazy" decoding="async"></span>
+            <span class="dev fold"><img src="img/lucie-duo-open.jpg" width="1430" height="1006" alt="Lucie on an open iPhone Duo: the steps on the left, the current step on the right." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>Lucie on a foldable.</b> The whole iPhone app adapts to iPhone Duo: one column when folded, two panes when open, and controls that move to the side rail. <span class="shipped">Shipped by me</span></figcaption>
         </figure>
       </div>
     </section>
