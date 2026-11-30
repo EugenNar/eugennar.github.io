@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Eugen Narizhniy, senior product designer and design engineer. Thirteen years of apps: Lucie, Noji, Verv, Mile, Jamyo. A portfolio and a CV in one place.">
+<meta property="og:title" content="Eugen Narizhniy, product designer">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Eugen Narizhniy, Senior Product Designer and Design Engineer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
+<style>
+/* Layout: a light, quiet page. First the person: one sentence, a portrait, where he has worked.
+   Then the work on large pale plates with one-line captions, then the CV and the address. */
+:root {
+  --bg: #FFFFFF;
+  --ink: #111214;
+  --ink-2: #585C63;
+  --rule: #E7E8EA;
+  --plate: #F4F5F6;
+  --dark: #131417;
+  --accent: #1556E0;
+  --bezel: #0C0D10;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --gl: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --gr: max(var(--gutter), env(safe-area-inset-right, 0px));
+  --r: clamp(16px, 2vw, 28px);
+  --pw: clamp(132px, 17.5vw, 264px);            /* width of a phone on a plate */
+  --h-wide: clamp(280px, 38vw, 548px);          /* height of a full-width plate */
+  --h-pair: clamp(300px, 38vw, 540px);          /* height of plates that share a row */
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+p, h1, h2, h3, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, time, li { color: var(--ink); }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); transition: color .2s, text-decoration-color .2s; }
+a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--ink); color: var(--bg); }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap { max-width: 1400px; margin-inline: auto; padding-left: var(--gl); padding-right: var(--gr); }
+
+/* ---------- top ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 80px; font-size: 16px; }
+.top a { text-decoration: none; }
+.top .me { font-weight: 500; color: var(--ink); }
+.top nav { display: flex; gap: clamp(18px, 2.6vw, 36px); color: var(--ink-2); }
+.top nav a { color: var(--ink-2); }
+.top nav a:hover { color: var(--ink); }
+
+/* ---------- the person ---------- */
+.intro {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(32px, 7vw, 112px); align-items: end;
+  padding-block: clamp(32px, 6vh, 72px) clamp(80px, 13vh, 152px);
+}
+h1 { font-weight: 500; font-size: clamp(2.5rem, 5.1vw, 4.5rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.position { margin-top: clamp(12px, 1.6vh, 16px); font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.25; letter-spacing: -.015em; color: var(--ink-2); text-wrap: balance; }
+.lead { margin-top: clamp(24px, 3.6vh, 36px); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; color: var(--ink-2); max-width: 31em; text-wrap: pretty; }
+.lead b { color: var(--ink); font-weight: 500; }
+.path { margin-top: clamp(32px, 5vh, 48px); border-top: 1px solid var(--rule); max-width: 46rem; }
+.path li { color: var(--ink); display: grid; grid-template-columns: 4.75rem minmax(0, 1fr) auto; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.4; }
+.path .tag, .path .when { color: var(--ink-2); }
+.path .when { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.actions { margin-top: clamp(28px, 4.4vh, 40px); display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; font-size: 16px; }
+.btn {
+  display: inline-block; font: 500 16px/1 var(--sans); color: var(--bg); background: var(--ink);
+  border: 0; border-radius: 10px; padding: 16px 24px; text-decoration: none; cursor: pointer;
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.btn:hover { background: var(--accent); color: var(--bg); }
+.btn:active { transform: scale(.98); }
+.portrait { border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5.3; background: #D2D1CE; color: var(--ink); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+
+/* ---------- the work ---------- */
+.case { padding-block: clamp(56px, 9vh, 104px); border-top: 1px solid var(--rule); scroll-margin-top: 72px; }
+.case-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px clamp(32px, 6vw, 96px); align-items: start; margin-bottom: clamp(32px, 5.4vh, 56px); }
+.case-head h2, .cv-head h2 { font-weight: 500; font-size: clamp(1.9rem, 3.3vw, 2.875rem); line-height: 1.05; letter-spacing: -.03em; }
+.case-head .meta { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
+.case-head .about { font-size: clamp(1.0625rem, 1.38vw, 1.25rem); line-height: 1.5; color: var(--ink-2); max-width: 34em; text-wrap: pretty; }
+.case-head .about b { color: var(--ink); font-weight: 500; }
+
+.plates { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 48px) clamp(12px, 1.6vw, 24px); }
+.plate { grid-column: span 12; }
+.w7 { grid-column: span 7; } .w6 { grid-column: span 6; } .w5 { grid-column: span 5; } .w4 { grid-column: span 4; }
+.stage {
+  color: var(--ink);
+  height: var(--h-wide); border-radius: var(--r); background: var(--tint, var(--plate)); overflow: hidden;
+  display: flex; align-items: flex-start; justify-content: center; gap: clamp(14px, 2.6vw, 44px);
+  padding: clamp(28px, 4.4vw, 68px) clamp(16px, 3vw, 48px) 0;
+}
+.w7 .stage, .w6 .stage, .w5 .stage, .w4 .stage { height: var(--h-pair); }
+.stage.fill { padding: 0; }
+.stage.fill img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.stage.center { align-items: center; padding-bottom: clamp(28px, 4.4vw, 68px); }
+.stage.multi { --pw: clamp(100px, 11.6vw, 172px); gap: clamp(12px, 2vw, 32px); align-items: center; padding-bottom: clamp(28px, 4.4vw, 68px); }
+.stage.multi .down { margin-top: clamp(20px, 2.8vw, 40px); }
+.dev { color: var(--ink); flex: none; box-shadow: 0 34px 60px -34px rgba(17, 18, 20, .38); }
+.phone { width: var(--pw); padding: calc(var(--pw) * .022); border-radius: calc(var(--pw) * .155); background: var(--bezel); color: var(--bg); }
+.phone img { width: 100%; border-radius: calc(var(--pw) * .135); }
+.poster { width: var(--pw); border-radius: calc(var(--pw) * .07); overflow: hidden; background: #FFFFFF; }
+.window { width: var(--w, 70%); border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+.sheet { width: var(--w, 66%); border-radius: 6px; overflow: hidden; background: #FFFFFF; }
+.down { margin-top: clamp(20px, 3.4vw, 52px); }
+figcaption { margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 32em; }
+figcaption b { color: var(--ink); font-weight: 500; }
+.shipped { white-space: nowrap; color: var(--ink); }
+.shipped::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin: 0 8px 0 8px; }
+
+.note { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 6vw, 96px); align-items: start; padding-block: clamp(20px, 4vh, 48px); }
+.note h3 { font-weight: 500; font-size: clamp(1.5rem, 2.5vw, 2.125rem); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; max-width: 15em; }
+.note p { color: var(--ink-2); max-width: 34em; text-wrap: pretty; }
+.note ul { margin-top: 20px; border-top: 1px solid var(--rule); max-width: 40rem; }
+.note li { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.4; }
+.note li span { color: var(--ink-2); white-space: nowrap; }
+
+/* one moment: on the first plate the Mac slides in and the iPhone rises in front of it.
+   Both are visible either way; every other plate sits still. */
+.motion .first .dev { transition: transform 1.3s var(--ease); }
+.motion .first .window { transform: translateX(-44px); }
+.motion .first .phone { transform: translateY(84px); transition-delay: .12s; }
+.motion .first.in .dev { transform: none; }
+
+/* ---------- CV ---------- */
+.cv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 5vh, 48px); }
+.cv-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1.5fr); gap: 6px 36px; padding: 18px 0; border-top: 1px solid var(--rule); }
+.cv-row:last-of-type { border-bottom: 1px solid var(--rule); }
+.cv-row time { font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.cv-row h3 { font-size: 19px; font-weight: 500; line-height: 1.3; }
+.cv-row h3 + p { color: var(--ink-2); font-size: 16px; }
+.cv-row > p { font-size: 16px; line-height: 1.5; color: var(--ink-2); max-width: 36em; text-wrap: pretty; }
+.cv-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 64px; margin-top: clamp(40px, 7vh, 64px); }
+.cv-more h3 { font-size: 16px; font-weight: 500; margin-bottom: 10px; }
+.cv-more p { font-size: 16px; line-height: 1.5; color: var(--ink-2); max-width: 32em; }
+.cv-more p + p { margin-top: 8px; }
+.link-btn { display: inline-block; font-weight: 500; font-size: 16px; padding: 12px 20px; border-radius: 10px; text-decoration: none; box-shadow: inset 0 0 0 1px var(--ink); transition: background-color .2s, color .2s; }
+.link-btn:hover { background: var(--ink); color: var(--bg); }
+
+/* ---------- contact ---------- */
+.contact { padding-bottom: clamp(48px, 8vh, 88px); }
+.mail { display: block; width: fit-content; max-width: 100%; text-decoration: none; font-weight: 500; font-size: clamp(1.75rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -.035em; overflow-wrap: anywhere; user-select: all; }
+.contact-row { margin-top: clamp(28px, 4.4vh, 40px); display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap; font-size: 16px; }
+.foot { margin-top: clamp(64px, 11vh, 120px); display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); }
+
+@media (min-width: 900px) and (max-height: 860px) {
+  .top { height: 64px; }
+  .intro { padding-block: 20px clamp(56px, 9vh, 96px); }
+  h1 { font-size: clamp(2.25rem, 4.3vw, 3.75rem); }
+  .lead { margin-top: 20px; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); }
+  .path { margin-top: 24px; }
+  .path li { padding: 9px 0; }
+  .actions { margin-top: 24px; }
+  .portrait { max-height: calc(100svh - 176px); }
+}
+@media (max-width: 899px) {
+  :root { --pw: clamp(150px, 54vw, 260px); --h-wide: clamp(260px, 72vw, 500px); --h-pair: clamp(340px, 108vw, 560px); }
+  .stage.multi, .stage.three, .stage.four, .stage.duo { --pw: clamp(110px, 36vw, 180px); }
+  .stage.multi .down { margin-top: 28px; }
+  .stage.fill { height: auto; aspect-ratio: 1206 / 1311; }
+  .stage.center { height: auto; padding-block: clamp(28px, 9vw, 44px); }
+  .stage.duo { position: relative; }
+  .stage.duo .window { position: absolute; right: 34%; top: 28px; width: 132%; }
+  .stage.duo .phone { position: absolute; right: 16px; top: 52px; margin: 0; }
+  .top { height: 64px; }
+  .intro { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .portrait { aspect-ratio: 4 / 4.6; order: -1; }
+  .case-head, .note { grid-template-columns: minmax(0, 1fr); }
+  .w7, .w6, .w5, .w4 { grid-column: span 12; }
+  .stage.three .dev:nth-child(3), .stage.four .dev:nth-child(n+3) { display: none; }
+  .window { width: 92%; }
+  .cv-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .cv-more { grid-template-columns: minmax(0, 1fr); }
+  .top nav { gap: 16px; }
+  .path li { grid-template-columns: 3.75rem minmax(0, 1fr); gap: 2px 16px; }
+  .path .when { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .link-btn, a { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="top">
+    <a class="me" href="#top">Eugen Narizhniy</a>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================ The person ============================ -->
+    <section class="intro" aria-label="About Eugen">
+      <div>
+        <h1>Eugen Narizhniy</h1>
+        <p class="position">Senior Product Designer / Design Engineer</p>
+        <p class="lead"><b>I am a senior product designer in Warsaw with 13 years in consumer mobile and web apps</b>, from concept through launch: user research, interaction and visual design, prototyping and design systems. As a design engineer at Lucie I ship production UI in React Native and SwiftUI with AI coding tools (Claude Code, Codex). I led design teams at Noji and Azur.</p>
+        <ul class="path">
+          <li><span class="tag">Now</span><span>Senior Product Designer / Design Engineer at Lucie</span><span class="when">Dec 2025 to now</span></li>
+          <li><span class="tag">Before</span><span>Lead Product Designer at Noji</span><span class="when">2022 to 2025</span></li>
+          <li><span class="tag"></span><span>Lead Product Designer at Azur</span><span class="when">2021 to 2022</span></li>
+          <li><span class="tag"></span><span>Senior Product Designer at Verv</span><span class="when">2017 to 2020</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="#work">See the work</a>
+          <a href="#cv">Read the full CV</a>
+        </div>
+      </div>
+      <figure class="portrait"><img src="img/portrait-colour.jpg" width="1123" height="2000" alt="Eugen Narizhniy sitting on a dark sofa against a light wall, smiling, in a white T-shirt."></figure>
+    </section>
+
+    <!-- ============================ Lucie ============================ -->
+    <section class="case" id="work" aria-label="Lucie">
+      <div class="case-head">
+        <div><h2>Lucie</h2><p class="meta">Dec 2025 to now. Senior Product Designer / Design Engineer.</p></div>
+        <p class="about">A personal AI for iPhone and Mac. It knows your calendar, mail and wearables, and helps at the right moment. <b>I design it for both platforms and ship my own designs to production.</b> <a href="https://getlucie.ai" target="_blank" rel="noopener">getlucie.ai</a></p>
+      </div>
+      <div class="plates">
+        <figure class="plate first">
+          <div class="stage duo" style="--tint:#EEF3FE">
+            <span class="dev window" style="--w:68%"><img src="img/lucie-mac.jpg" width="1600" height="1124" alt="Lucie for Mac. The Nutrition tab with a week of rings, calories left and meal cards."></span>
+            <span class="dev phone down"><img src="img/lucie-ideas.jpg" width="640" height="1391" alt="Lucie on iPhone. The Ideas feed with three cards: get ready for Lisbon, find money to claim back, find emails you forgot."></span>
+          </div>
+          <figcaption><b>Lucie for Mac and iPhone.</b> Nutrition on the Mac, Ideas on the iPhone. Both platforms move together, feature by feature. <span class="shipped">Shipped by me</span></figcaption>
+        </figure>
+
+        <figure class="plate w7">
+          <div class="stage three multi">
+            <span class="dev poster"><img src="img/lucie-store-1.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: AI for what matters." loading="lazy" decoding="async"></span>
+            <span class="dev poster down"><img src="img/lucie-store-5.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: Turn intentions into action." loading="lazy" decoding="async"></span>
+            <span class="dev poster"><img src="img/lucie-store-4.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: Helps at the right moment." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>The App Store set.</b> Five screenshots built from the app's own components. Ten more sets followed for custom product pages.</figcaption>
+        </figure>
+        <figure class="plate w5">
+          <div class="stage" style="--tint:var(--dark)">
+            <span class="dev phone" style="--bezel:#2C2E34"><img src="img/lucie-lamp.jpg" width="640" height="1391" alt="Lucie on iPhone in dark mode. A bright strip under the Dynamic Island throws a cone of light over a journal page." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>The reading lamp.</b> In dark mode a lamp under the Dynamic Island lights the journal page. Hold it to switch it off. <span class="shipped">Shipped by me</span></figcaption>
+        </figure>
+
+        <div class="note">
+          <h3>281 pull requests merged in 2026.</h3>
+          <div>
+            <p>I design the screen, build it in React Native or SwiftUI, test it on a real device and open the pull request. In 2026 that was 145 features and 123 fixes for iPhone and Mac, so the detail I draw is the detail people get.</p>
+            <ul>
+              <li>A Reply button under Lucie's messages <span>iPhone, Mac</span></li>
+              <li>Two-finger swipe goes back <span>Mac</span></li>
+              <li>One Tasks place for schedules, reminders and history <span>iPhone, Mac</span></li>
+              <li>The whole app adapted to the foldable iPhone Duo <span>iPhone</span></li>
+              <li>A Lucie button in Control Center <span>iPhone</span></li>
+              <li>Reorder the menu by drag, with no edit mode <span>iPhone</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="plate w6">
+          <div class="stage fill"><img src="img/lucie-restday.jpg" width="1206" height="1311" alt="Two App Store screens for Lucie set on a photo of a person reading in a park." loading="lazy" decoding="async"></div>
+          <figcaption><b>Rest day.</b> An App Store panorama: two screens on one photo, health data turned into one message.</figcaption>
+        </figure>
+        <figure class="plate w6">
+          <div class="stage multi">
+            <span class="dev poster"><img src="img/lucie-store-2.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: Understands your whole life." loading="lazy" decoding="async"></span>
+            <span class="dev poster down"><img src="img/lucie-store-3.jpg" width="603" height="1311" alt="App Store screenshot for Lucie: See what Lucie can do." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>What Lucie knows, what Lucie does.</b> Two more screens from the same set.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ Noji ============================ -->
+    <section class="case" aria-label="Noji">
+      <div class="case-head">
+        <div><h2>Noji</h2><p class="meta">2022 to 2025. Lead Product Designer.</p></div>
+        <p class="about">A flashcard app that teaches with spaced repetition, formerly AnkiPro. I designed it from the first concept. <b>It grew to more than 6 million users</b> on mobile, tablet and web.</p>
+      </div>
+      <div class="plates">
+        <figure class="plate">
+          <div class="stage three" style="--tint:#EAF4EC">
+            <span class="dev phone"><img src="img/noji-03.jpg" width="640" height="1386" alt="Noji. The deck screen: 40 cards for today, with a Study cards button." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/noji-04.jpg" width="640" height="1386" alt="Noji. A flashcard with a photo, the answer and four grading buttons." loading="lazy" decoding="async"></span>
+            <span class="dev phone"><img src="img/noji-05.jpg" width="640" height="1386" alt="Noji. The Activity screen with a 14 day streak and a calendar." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>Study, answer, come back.</b> Cards for today, a card with its answer, and the streak that brings people back tomorrow.</figcaption>
+        </figure>
+        <figure class="plate w7">
+          <div class="stage center">
+            <span class="dev window" style="--w:88%"><img src="img/noji-web.jpg" width="1600" height="1024" alt="Noji on the web. The same deck screen on a laptop." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>Noji on the web.</b> The same decks on a bigger screen. <a href="https://apps.apple.com/us/app/anki-pro-flashcards-learning/id1573585542" target="_blank" rel="noopener">See the app on the App Store</a></figcaption>
+        </figure>
+        <figure class="plate w5">
+          <div class="stage center">
+            <span class="dev sheet" style="--w:74%"><img src="img/noji-icon-anatomy.jpg" width="1100" height="1198" alt="Icon anatomy from the Noji design system: an arrow drawn on a keyline grid." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>The design system.</b> Figma variables and tokens, and one grid for every icon.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ Three apps ============================ -->
+    <section class="case" aria-label="Mile, Parentsy and Breath Balance">
+      <div class="case-head">
+        <div><h2>Three apps from zero</h2><p class="meta">2021 to 2022. Lead Product Designer at Azur.</p></div>
+        <p class="about">Mile makes walking a game with friends. Parentsy shows a family where everyone is. Breath Balance calms you with breathing, and I made its sounds too. <b>I designed all three from scratch.</b></p>
+      </div>
+      <div class="plates">
+        <figure class="plate w4">
+          <div class="stage" style="--tint:#EEEFFE"><span class="dev phone"><img src="img/mile-04.jpg" width="640" height="1386" alt="Mile. A welcome screen with two illustrated friends." loading="lazy" decoding="async"></span></div>
+          <figcaption><b>Mile.</b> Social walking: a friend to beat on day one.</figcaption>
+        </figure>
+        <figure class="plate w4">
+          <div class="stage" style="--tint:#FCEEF2"><span class="dev phone"><img src="img/parentsy-02.jpg" width="640" height="1386" alt="Parentsy. A map with family members and a list of saved places." loading="lazy" decoding="async"></span></div>
+          <figcaption><b>Parentsy.</b> Home, school, and who is where.</figcaption>
+        </figure>
+        <figure class="plate w4">
+          <div class="stage" style="--tint:#EFEAFB"><span class="dev phone"><img src="img/breath-03.jpg" width="640" height="1386" alt="Breath Balance. A calming exercise with marbled art and a breathing pattern." loading="lazy" decoding="async"></span></div>
+          <figcaption><b>Breath Balance.</b> Breathing exercises, with sound design by me.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ Verv ============================ -->
+    <section class="case" aria-label="Verv">
+      <div class="case-head">
+        <div><h2>Verv</h2><p class="meta">2017 to 2020. Senior Product Designer.</p></div>
+        <p class="about">I joined when the team was still small and over almost four years designed and improved every product in the company. Verv is the home workout app that joined them in one: I designed it from scratch, <b>built its design system for Android and iOS</b>, and moved the team from Sketch to Figma.</p>
+      </div>
+      <div class="plates">
+        <figure class="plate w5">
+          <div class="stage multi" style="--tint:#F3EDFB">
+            <span class="dev phone"><img src="img/verv-03.jpg" width="640" height="1386" alt="Verv. A workout in progress with a 45 second timer ring." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/verv-05.jpg" width="640" height="1386" alt="Verv. A random workout with an overview of exercises and a Start button." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>The workout.</b> One timer you can read across the room.</figcaption>
+        </figure>
+        <figure class="plate w7">
+          <div class="stage center">
+            <span class="dev window" style="--w:88%"><img src="img/verv-web.jpg" width="1600" height="928" alt="The Verv website: make a healthy difference in your lifestyle." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>Verv on the web.</b> The website, from scratch to version 2.0. <a href="https://apps.apple.com/us/app/verv-home-fitness-workout/id1453964909" target="_blank" rel="noopener">See the app on the App Store</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ Jamyo ============================ -->
+    <section class="case" aria-label="Jamyo">
+      <div class="case-head">
+        <div><h2>Jamyo</h2><p class="meta">A side project.</p></div>
+        <p class="about">I also make music. Jamyo is an app for musicians who want to note down a melody before it is gone. <b>I designed it from the idea to the release.</b> <a href="https://apps.apple.com/pl/app/jamyo-music-maker-studio/id6502945429" target="_blank" rel="noopener">It is on the App Store</a></p>
+      </div>
+      <div class="plates">
+        <figure class="plate">
+          <div class="stage four" style="--tint:var(--dark);--bezel:#2C2E34">
+            <span class="dev phone"><img src="img/jamyo-02.jpg" width="640" height="1386" alt="Jamyo. A verse built from melody, harmony and rhythm blocks." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/jamyo-03.jpg" width="640" height="1386" alt="Jamyo. A soft piano editor with notes on a grid and a round controller." loading="lazy" decoding="async"></span>
+            <span class="dev phone"><img src="img/jamyo-04.jpg" width="640" height="1386" alt="Jamyo. A drum pattern on a step grid." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/jamyo-05.jpg" width="640" height="1386" alt="Jamyo. A recorded vocal as a waveform over the track." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>A verse, a piano, a beat, a voice note.</b> Four ways to catch a melody with one thumb.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ CV ============================ -->
+    <section class="case" id="cv" aria-label="Curriculum vitae">
+      <div class="cv-head">
+        <h2>Curriculum vitae</h2>
+        <a class="link-btn" href="Eugen-Narizhniy-CV.pdf">Take the PDF</a>
+      </div>
+      <div class="cv-row"><time>Dec 2025 to now</time><div><h3>Lucie</h3><p>Senior Product Designer / Design Engineer</p></div><p>End-to-end product design for iOS and macOS. 281 pull requests merged in 2026, in React Native and SwiftUI. The design system, onboarding, paywalls, the App Store page. Foldable layouts for iPhone Duo.</p></div>
+      <div class="cv-row"><time>Jul 2022 to Jul 2025</time><div><h3>Noji, formerly AnkiPro</h3><p>Lead Product Designer</p></div><p>From the first concept to 6M+ users. The design system for mobile, tablet and web. AI study features.</p></div>
+      <div class="cv-row"><time>Mar 2021 to Jul 2022</time><div><h3>Azur Apps</h3><p>Lead Product Designer</p></div><p>Redesigned the core app, which raised retention. Launched 3 apps from scratch. A design system shared across teams.</p></div>
+      <div class="cv-row"><time>Dec 2020 to Mar 2021</time><div><h3>Ruby Labs</h3><p>Senior Product Designer</p></div><p>A new product from zero to launch. Redesigned a key module after user tests: retention up 9%.</p></div>
+      <div class="cv-row"><time>Feb 2017 to Nov 2020</time><div><h3>Verv</h3><p>Senior Product Designer</p></div><p>Joined early, when the team was still small, and worked on every product in the company. The design system for Android and iOS. Moved the team from Sketch to Figma. Brought user testing into design.</p></div>
+      <div class="cv-row"><time>Jan 2014 to Feb 2017</time><div><h3>Scand</h3><p>UI/UX Designer</p></div><p>Web, mobile and desktop apps for international clients in healthcare and finance.</p></div>
+      <div class="cv-row"><time>Jun 2013 to Jan 2014</time><div><h3>Code Inspiration</h3><p>UI/UX Designer</p></div><p>Client projects designed around user needs and business goals.</p></div>
+      <div class="cv-more">
+        <div><h3>What I work with</h3><p>Figma, design systems and tokens, prototyping, motion, illustration, 3D in Blender.</p><p>React Native, TypeScript and SwiftUI with AI coding tools (Claude Code, Codex), Git and pull requests.</p><p>User interviews, usability tests, Amplitude, A/B tests.</p></div>
+        <div><h3>Education</h3><p>Belarusian State University of Informatics and Radioelectronics, 2013 to 2018. Software for Information Technologies.</p><p>Minsk College of Business, 2008 to 2012. Software for Information Technologies.</p></div>
+      </div>
+    </section>
+
+    <!-- ============================ Contact ============================ -->
+    <section class="case contact" id="contact" aria-label="Contact">
+      <a class="mail" id="mail" href="mailto:ev.narizhniy@gmail.com">ev.narizhniy@gmail.com</a>
+      <div class="contact-row">
+        <button type="button" class="btn" id="copy" data-copy="ev.narizhniy@gmail.com" data-label="Copy the address">Copy the address</button>
+        <a href="https://www.linkedin.com/in/evgeniy-narizhniy/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://dribbble.com/Jolly_Olisto" target="_blank" rel="noopener">Dribbble</a>
+      </div>
+      <div class="foot"><span>Eugen Narizhniy, Senior Product Designer / Design Engineer. Warsaw, Poland.</span><span>Updated November 2026</span></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  // The first plate assembles when it comes into view. Without the script, or when motion
+  // is not wanted, its devices simply sit in place.
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window && !calm.matches) {
+    document.documentElement.classList.add('motion');
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    Array.prototype.forEach.call(document.querySelectorAll('.plate.first'), function (el) { seen.observe(el); });
+  }
+
+  // Copy the address. Falls back to selecting it when the clipboard is refused.
+  var btn = document.getElementById('copy');
+  function selectMail() {
+    var el = document.getElementById('mail'), r = document.createRange();
+    r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  btn.addEventListener('click', function () {
+    function done(text) {
+      btn.textContent = text;
+      window.setTimeout(function () { btn.textContent = btn.getAttribute('data-label'); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () { done('Copied'); }, function () { selectMail(); done('Selected, press copy'); });
+    } else { selectMail(); done('Selected, press copy'); }
+  });
+})();
+</script>
+
+</body>
+</html>
