@@ -90,6 +90,7 @@ h1 { font-weight: 500; font-size: clamp(2.75rem, 6.6vw, 6rem); line-height: .96;
 .case-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px clamp(32px, 6vw, 96px); align-items: start; margin-bottom: clamp(32px, 5.4vh, 56px); }
 .case-head h2, .cv-head h2 { font-weight: 500; font-size: clamp(1.9rem, 3.3vw, 2.875rem); line-height: 1.05; letter-spacing: -.03em; }
 .case-head .meta { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
+.case-head .link-btn { margin-top: 20px; }
 .case-head .about { font-size: clamp(1.0625rem, 1.38vw, 1.25rem); line-height: 1.5; color: var(--ink-2); max-width: 34em; text-wrap: pretty; }
 .case-head .about b { color: var(--ink); font-weight: 500; }
 
@@ -120,6 +121,24 @@ h1 { font-weight: 500; font-size: clamp(2.75rem, 6.6vw, 6rem); line-height: .96;
 /* a call: the line of the call as a card, the Dynamic Island as a strip laid over its corner */
 .stage.call { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding-bottom: clamp(28px, 4.4vw, 68px); }
 .stage.call .window { --w: 76%; border-radius: clamp(12px, 1.6vw, 22px); }
+.call-line { display: block; width: 100%; height: auto; background: #FFFFFF; }
+/* the states of the call: a quiet row of words; the one that is on screen now stands on white */
+.states { display: none; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: clamp(16px, 2.2vw, 28px); }
+.js .states { display: flex; }
+.states button { font: 400 14px/1 var(--sans); color: var(--ink-2); background: none; border: 0; border-radius: 10px; padding: 11px 12px; cursor: pointer; transition: color .2s, background-color .2s; }
+.states button:hover { color: var(--ink); }
+.states [aria-current="true"] { color: var(--ink); background: #FFFFFF; }
+.states .hold { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+/* the lamp: the lit screen lies over the dark one and the whole phone is its switch */
+.lamp { position: relative; }
+.lamp .glow { position: absolute; inset: calc(var(--pw) * .022); transition: opacity .7s var(--ease); }
+.lamp.off .glow { opacity: 0; transition: opacity .3s ease-out; }
+/* Dim: tap the first phone to start an attack, as the app's own Log attack does */
+.attack { position: relative; }
+.attack .alt { position: absolute; inset: calc(var(--pw) * .022); opacity: 0; transition: opacity .5s var(--ease); }
+.attack.on .alt { opacity: 1; }
+.attack .switch, .lamp .switch { position: absolute; inset: 0; padding: 0; border: 0; background: none; border-radius: inherit; cursor: pointer; }
+.attack .switch:focus-visible, .lamp .switch:focus-visible { outline-offset: 4px; border-radius: calc(var(--pw) * .155); }
 .strip { width: 62%; margin: -5% 0 0 34%; border-radius: clamp(10px, 1.2vw, 16px); overflow: hidden; background: var(--bezel); color: var(--bg); }
 /* a foldable phone, folded and open: both stand at one height */
 .stage.folds { --fh: clamp(200px, 27vw, 396px); align-items: center; padding-bottom: clamp(28px, 4.4vw, 68px); }
@@ -228,7 +247,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .link-btn, a { transition: none; }
+  .btn, .link-btn, a, .states button, .lamp .glow, .lamp.off .glow, .attack .alt { transition: none; }
 }
 </style>
 </head>
@@ -270,8 +289,8 @@ figcaption b { color: var(--ink); font-weight: 500; }
     <!-- ============================ Lucie ============================ -->
     <section class="case" id="work" aria-label="Lucie">
       <div class="case-head">
-        <div><h2>Lucie</h2><p class="meta">Dec 2025 to now. Senior Product Designer / Design Engineer.</p></div>
-        <p class="about">A personal AI for iPhone and Mac. It knows your calendar, mail and wearables, and helps at the right moment. <b>I design it for both platforms and ship my own designs to production.</b> <a href="https://getlucie.ai" target="_blank" rel="noopener">getlucie.ai</a></p>
+        <div><h2>Lucie</h2><p class="meta">Dec 2025 to now. Senior Product Designer / Design Engineer.</p><a class="link-btn" href="https://getlucie.ai" target="_blank" rel="noopener">getlucie.ai</a></div>
+        <p class="about">A personal AI for iPhone and Mac. It knows your calendar, mail and wearables, and helps at the right moment. <b>I design it for both platforms and ship my own designs to production.</b></p>
       </div>
       <div class="plates">
         <figure class="plate first">
@@ -292,9 +311,13 @@ figcaption b { color: var(--ink); font-weight: 500; }
         </figure>
         <figure class="plate w5">
           <div class="stage" style="--tint:var(--dark)">
-            <span class="dev phone" style="--bezel:#2C2E34"><img src="img/lucie-lamp.jpg" width="640" height="1391" alt="Lucie on iPhone in dark mode. A bright strip under the Dynamic Island throws a cone of light over a journal page." loading="lazy" decoding="async"></span>
+            <span class="dev phone lamp" style="--bezel:#2C2E34">
+              <img src="img/lucie-lamp-off.jpg" width="640" height="1391" alt="Lucie on iPhone in dark mode: a journal page, and a small lamp under the Dynamic Island that throws a cone of light over it." loading="lazy" decoding="async">
+              <span class="glow" aria-hidden="true"><img src="img/lucie-lamp.jpg" width="640" height="1391" alt="" loading="lazy" decoding="async"></span>
+              <button type="button" class="switch" aria-pressed="true" aria-label="The reading lamp"></button>
+            </span>
           </div>
-          <figcaption><b>The reading lamp.</b> In dark mode a lamp under the Dynamic Island lights the journal page. Hold it to switch it off. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>The reading lamp.</b> In dark mode a lamp under the Dynamic Island lights the journal page. Tap the phone to switch it off and on. <span class="shipped">Shipped by me</span></figcaption>
         </figure>
 
         <div class="note">
@@ -321,10 +344,22 @@ figcaption b { color: var(--ink); font-weight: 500; }
         </figure>
         <figure class="plate w6">
           <div class="stage call" style="--tint:#EEF3FE">
-            <span class="dev window"><img src="img/lucie-call-line.jpg" width="896" height="620" alt="A voice call in Lucie: a blue line that moves as Lucie speaks, the words &quot;Lucie is speaking, speak to interrupt&quot;, and the message field with mute and end call beside it." loading="lazy" decoding="async"></span>
+            <span class="dev window">
+              <video class="call-line" muted loop playsinline preload="metadata" poster="img/lucie-call-line.jpg" width="896" height="620" aria-label="A voice call in Lucie. One line changes shape as the call moves from listening to thinking, looking it up, working on it and speaking. The message field stays below, with mute and end call beside it.">
+                <source src="img/lucie-call.mp4" type="video/mp4">
+              </video>
+            </span>
             <span class="dev strip"><img src="img/lucie-call-island.jpg" width="1206" height="190" alt="The iPhone status bar during a call with Lucie: the Dynamic Island shows the call and a sound wave." loading="lazy" decoding="async"></span>
+            <div class="states" role="group" aria-label="States of the call">
+              <button type="button" data-t="0">Listening</button>
+              <button type="button" data-t="3.9">Thinking</button>
+              <button type="button" data-t="5.4">Looking it up</button>
+              <button type="button" data-t="6.9">Working on it</button>
+              <button type="button" data-t="8.7">Speaking</button>
+              <button type="button" class="hold">Pause</button>
+            </div>
           </div>
-          <figcaption><b>A voice call in one line.</b> Lucie speaks, you interrupt. Leave the app and the call goes on, with its status in the Dynamic Island. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>A voice call in one line.</b> The line shows what Lucie is doing: pick a state to see it. Leave the app and the call goes on, with its status in the Dynamic Island. <span class="shipped">Shipped by me</span></figcaption>
         </figure>
         <figure class="plate">
           <div class="stage folds">
@@ -332,6 +367,53 @@ figcaption b { color: var(--ink); font-weight: 500; }
             <span class="dev fold"><img src="img/lucie-duo-open.jpg" width="1430" height="1006" alt="Lucie on an open iPhone Duo: the steps on the left, the current step on the right." loading="lazy" decoding="async"></span>
           </div>
           <figcaption><b>Lucie on a foldable.</b> The whole iPhone app adapts to iPhone Duo: one column when folded, two panes when open, and controls that move to the side rail. <span class="shipped">Shipped by me</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ Dim ============================ -->
+    <section class="case" aria-label="Dim">
+      <div class="case-head">
+        <div><h2>Dim</h2><p class="meta">2026. My own app.</p><a class="link-btn" href="https://apps.apple.com/app/id6782363287" target="_blank" rel="noopener">Dim on the App Store</a></div>
+        <p class="about">A migraine diary for the worst moment: mid-attack, lights off, one hand over your eyes. One tap starts a log, the weather and last night's sleep are saved on their own, and the diary becomes a report a doctor can use. <b>I designed it and built it in SwiftUI, for iPhone and Apple Watch, and released it in November 2026.</b></p>
+      </div>
+      <div class="plates">
+        <figure class="plate">
+          <div class="stage three" style="--tint:var(--dark);--bezel:#2C2E34">
+            <span class="dev phone attack">
+              <img src="img/dim-today.jpg" width="640" height="1391" alt="Dim on iPhone, the Today screen: 2 days attack-free, the week above and a Log attack button below." loading="lazy" decoding="async">
+              <span class="alt" aria-hidden="true"><img src="img/dim-ongoing.jpg" width="640" height="1391" alt="" loading="lazy" decoding="async"></span>
+              <button type="button" class="switch" aria-pressed="false" aria-label="Log an attack"></button>
+            </span>
+            <span class="dev phone down"><img src="img/dim-log.jpg" width="640" height="1391" alt="Dim on iPhone, today&#x27;s attack: intensity on a row of bars, where it hurts, and how it got in the way of the day." loading="lazy" decoding="async"></span>
+            <span class="dev phone"><img src="img/dim-calendar.jpg" width="640" height="1391" alt="Dim on iPhone, the calendar: attack days shaded by intensity, and what the worst days have in common." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>Made for light-sensitive eyes.</b> A near-black screen with nothing that flashes. Tap the first phone to log an attack: the screen warms up and the timer starts.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ Lodgy ============================ -->
+    <section class="case" aria-label="Lodgy">
+      <div class="case-head">
+        <div><h2>Lodgy</h2><p class="meta">Co-founder and CPO.</p></div>
+        <p class="about">A moving app for the US: moving house without the phone calls. You set where from and where to, show your rooms to the camera and the AI lists what needs to go, then a mover takes the order and you follow the truck on the map. <b>As co-founder and CPO I led the product and designed the app, from the first flows to the beta.</b></p>
+      </div>
+      <div class="plates">
+        <figure class="plate w7">
+          <div class="stage three multi" style="--tint:#F6F1E4">
+            <span class="dev phone"><img src="img/lodgy-address.jpg" width="640" height="1386" alt="Lodgy on iPhone: a map with the route between two addresses, the date and the time window, and a Proceed button." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/lodgy-recognize.jpg" width="640" height="1386" alt="Lodgy on iPhone: a sofa and boxes, and a choice to list your things by hand or with AI recognition." loading="lazy" decoding="async"></span>
+            <span class="dev phone"><img src="img/lodgy-camera.jpg" width="640" height="1386" alt="Lodgy on iPhone: the camera pointed at a desk with a monitor, to recognize the furniture." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>From the address to the list of things.</b> Two addresses on the map, then a photo or video of your place, and the AI makes the list of what to move.</figcaption>
+        </figure>
+        <figure class="plate w5">
+          <div class="stage two" style="--tint:#F6F1E4">
+            <span class="dev phone"><img src="img/lodgy-summary.jpg" width="640" height="1386" alt="Lodgy on iPhone, the order summary: date and time, pick-up and drop-off details, and the approximate cost of 109 dollars an hour for five movers, with a Place an order button." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/lodgy-deposit.jpg" width="640" height="1386" alt="Lodgy on iPhone: the order on the map, moving on Thursday, January 15 at 12:00, and a 100 dollar booking fee to pay as a deposit." loading="lazy" decoding="async"></span>
+          </div>
+          <figcaption><b>Clear price, then the deposit.</b> Before ordering you see every detail and what the move will cost. A refundable deposit secures the date.</figcaption>
         </figure>
       </div>
     </section>
@@ -468,12 +550,84 @@ figcaption b { color: var(--ink); font-weight: 500; }
   // The first plate assembles when it comes into view. Without the script, or when motion
   // is not wanted, its devices simply sit in place.
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.add('js');
   if ('IntersectionObserver' in window && !calm.matches) {
     document.documentElement.classList.add('motion');
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
     Array.prototype.forEach.call(document.querySelectorAll('.plate.first'), function (el) { seen.observe(el); });
+  }
+
+  // The reading lamp. The whole phone is the switch. It is dark until the reader reaches it, then it comes on.
+  var lamp = document.querySelector('.lamp');
+  if (lamp) {
+    var sw = lamp.querySelector('.switch');
+    var light = function (on) { lamp.classList.toggle('off', !on); sw.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    sw.addEventListener('click', function () { light(lamp.classList.contains('off')); });
+    if ('IntersectionObserver' in window && !calm.matches) {
+      light(false);
+      var reached = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { reached.disconnect(); window.setTimeout(function () { light(true); }, 450); }
+      }, { threshold: 0.6 });
+      reached.observe(lamp);
+    }
+  }
+
+  // Dim. The first phone is a Log attack button: tap it and the attack is in progress, tap again and it ends.
+  var attack = document.querySelector('.attack');
+  if (attack) {
+    var log = attack.querySelector('.switch');
+    log.addEventListener('click', function () {
+      var on = attack.classList.toggle('on');
+      log.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  // The voice call. The recording plays only while it is on screen; the words under it jump to a state,
+  // and the last one stops it. With reduced motion it waits for the reader.
+  var call = document.querySelector('.call-line');
+  if (call) {
+    var words = Array.prototype.slice.call(document.querySelectorAll('.states [data-t]'));
+    var from = [0, 3.7, 5.1, 6.6, 8.4];                      // where each state begins in the recording, seconds
+    var hold = document.querySelector('.states .hold');
+    var held = calm.matches, onScreen = false;
+    var play = function () { var p = call.play(); if (p && p.catch) p.catch(function () {}); };
+    var mark = function () {
+      var now = 0;
+      from.forEach(function (s, i) { if (call.currentTime >= s) now = i; });
+      words.forEach(function (w, i) { w.setAttribute('aria-current', i === now ? 'true' : 'false'); });
+    };
+    call.addEventListener('timeupdate', mark);
+    // Some hosts cannot send a part of a file, and then a recording cannot jump. In that case take it whole first.
+    var whole = false;
+    var ready = function (then) {
+      var far = call.seekable.length ? call.seekable.end(call.seekable.length - 1) : 0;
+      if (whole || far > 1 || !window.fetch || !window.URL) { then(); return; }
+      whole = true;
+      fetch(call.currentSrc).then(function (r) { return r.blob(); }).then(function (file) {
+        call.addEventListener('loadedmetadata', function got() { call.removeEventListener('loadedmetadata', got); then(); });
+        call.src = URL.createObjectURL(file);
+        call.load();
+      }).catch(then);
+    };
+    words.forEach(function (w) {
+      w.addEventListener('click', function () {
+        ready(function () { call.currentTime = parseFloat(w.getAttribute('data-t')); mark(); if (!held && onScreen) play(); });
+      });
+    });
+    hold.textContent = held ? 'Play' : 'Pause';
+    hold.addEventListener('click', function () {
+      held = !held; hold.textContent = held ? 'Play' : 'Pause';
+      if (held) call.pause(); else if (onScreen) play();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen && !held) play(); else call.pause();
+      }, { threshold: 0.35 }).observe(call);
+    } else if (!held) { onScreen = true; play(); }
+    mark();
   }
 
   // Copy the address. Falls back to selecting it when the clipboard is refused.
