@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Eugen Narizhniy, Senior Product Designer and Design Engineer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
 <style>
 /* Layout: a light, quiet page. First the person: one photographic plate with his name on the wall beside him, then what he does and where he has worked.
    Then the work on large pale plates with one-line captions, then the CV and the address. */
@@ -88,7 +88,8 @@ h1 { font-weight: 500; font-size: clamp(2.75rem, 6.6vw, 6rem); line-height: .96;
 /* ---------- the work ---------- */
 .case { padding-block: clamp(56px, 9vh, 104px); border-top: 1px solid var(--rule); scroll-margin-top: 72px; }
 .case-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px clamp(32px, 6vw, 96px); align-items: start; margin-bottom: clamp(32px, 5.4vh, 56px); }
-.case-head h2, .cv-head h2 { font-weight: 500; font-size: clamp(1.9rem, 3.3vw, 2.875rem); line-height: 1.05; letter-spacing: -.03em; }
+.case-head h2 { font-weight: 700; font-size: clamp(1.9rem, 3.3vw, 2.875rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+.cv-head h2 { font-weight: 500; font-size: clamp(1.9rem, 3.3vw, 2.875rem); line-height: 1.05; letter-spacing: -.03em; }
 .case-head .meta { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
 .case-head .link-btn { margin-top: 20px; }
 .case-head .about { font-size: clamp(1.0625rem, 1.38vw, 1.25rem); line-height: 1.5; color: var(--ink-2); max-width: 34em; text-wrap: pretty; }
@@ -109,6 +110,8 @@ h1 { font-weight: 500; font-size: clamp(2.75rem, 6.6vw, 6rem); line-height: .96;
 .stage.center { align-items: center; padding-bottom: clamp(28px, 4.4vw, 68px); }
 .stage.multi { --pw: clamp(100px, 11.6vw, 172px); gap: clamp(12px, 2vw, 32px); align-items: center; padding-bottom: clamp(28px, 4.4vw, 68px); }
 .stage.multi .down { margin-top: clamp(20px, 2.8vw, 40px); }
+/* three whole phones on a full-width plate: bigger, and the plate grows to fit them */
+.stage.cards { --pw: clamp(110px, 15vw, 224px); height: auto; }
 .dev { color: var(--ink); flex: none; box-shadow: 0 34px 60px -34px rgba(17, 18, 20, .38); }
 .phone { width: var(--pw); padding: calc(var(--pw) * .022); border-radius: calc(var(--pw) * .155); background: var(--bezel); color: var(--bg); }
 .phone img { width: 100%; border-radius: calc(var(--pw) * .135); }
@@ -200,7 +203,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
   .stage.fill { height: auto; aspect-ratio: 1206 / 1311; }
   .stage.center { height: auto; padding-block: clamp(28px, 9vw, 44px); }
   .stage.duo { position: relative; }
-  .stage.duo .window { position: absolute; right: 34%; top: 28px; width: 132%; }
+  .stage.duo .window { position: absolute; left: 16px; top: 28px; width: 132%; }
   .stage.duo .phone { position: absolute; right: 16px; top: 52px; margin: 0; }
   .top { height: 64px; }
   .scene { height: auto; border-radius: 0; overflow: visible; background: none; }
@@ -289,16 +292,16 @@ figcaption b { color: var(--ink); font-weight: 500; }
     <!-- ============================ Lucie ============================ -->
     <section class="case" id="work" aria-label="Lucie">
       <div class="case-head">
-        <div><h2>Lucie</h2><p class="meta">Dec 2025 to now. Senior Product Designer / Design Engineer.</p><a class="link-btn" href="https://getlucie.ai" target="_blank" rel="noopener">getlucie.ai</a></div>
+        <div><h2>Lucie, Personal AI Assistant</h2><p class="meta">Dec 2025 to now. Senior Product Designer / Design Engineer.</p><a class="link-btn" href="https://getlucie.ai" target="_blank" rel="noopener">getlucie.ai</a></div>
         <p class="about">A personal AI for iPhone and Mac. It knows your calendar, mail and wearables, and helps at the right moment. <b>I design it for both platforms and ship my own designs to production.</b></p>
       </div>
       <div class="plates">
         <figure class="plate first">
           <div class="stage duo" style="--tint:#EEF3FE">
-            <span class="dev window" style="--w:68%"><img src="img/lucie-mac.jpg" width="1600" height="1124" alt="Lucie for Mac. The Nutrition tab with a week of rings, calories left and meal cards."></span>
-            <span class="dev phone down"><img src="img/lucie-ideas.jpg" width="640" height="1391" alt="Lucie on iPhone. The Ideas feed with three cards: get ready for Lisbon, find money to claim back, find emails you forgot."></span>
+            <span class="dev window" style="--w:58%"><img src="img/lucie-chat-mac.jpg" width="1600" height="1243" alt="Lucie for Mac, the chat. A morning message with last night&#x27;s sleep, a request to move a meeting, and a card that confirms the new time."></span>
+            <span class="dev phone down"><img src="img/lucie-chat-ios.jpg" width="640" height="1391" alt="Lucie on iPhone, the same chat: the sleep card, the request, and the meeting moved to 15:00."></span>
           </div>
-          <figcaption><b>Lucie for Mac and iPhone.</b> Nutrition on the Mac, Ideas on the iPhone. Both platforms move together, feature by feature. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>One chat on Mac and iPhone.</b> Lucie starts the morning with how you slept and moves a meeting when you ask. Both platforms move together, feature by feature. <span class="shipped">Shipped by me</span></figcaption>
         </figure>
 
         <figure class="plate w7">
@@ -337,10 +340,10 @@ figcaption b { color: var(--ink); font-weight: 500; }
 
         <figure class="plate w6">
           <div class="stage two">
-            <span class="dev phone"><img src="img/lucie-tasks.jpg" width="640" height="1391" alt="Lucie on iPhone, the Tasks place: scheduled rituals and weekly and monthly reviews, with ideas for what to schedule next." loading="lazy" decoding="async"></span>
-            <span class="dev phone down"><img src="img/lucie-task-result.jpg" width="640" height="1386" alt="Lucie on iPhone: the result of a scheduled task, flight prices to Lisbon, with the lowest fare and how it moved." loading="lazy" decoding="async"></span>
+            <span class="dev phone"><img src="img/lucie-habits-tab.jpg" width="640" height="1391" alt="Lucie on iPhone, the Habits tab: the week as day rings, and habits marked with one tap, like Read 5 minutes and the morning stretch." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/lucie-habits-read.jpg" width="640" height="1391" alt="Lucie on iPhone, one habit: Read 5 minutes is done today, its history is a grid of days, and how it works says after dinner, and one page on a hard day." loading="lazy" decoding="async"></span>
           </div>
-          <figcaption><b>One place for tasks.</b> What Lucie does on a schedule, your reminders, and the history of every run with its result. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>Goals and habits.</b> One tap marks a habit done. Every habit keeps a history of its days, and on a hard day the smaller version still counts. <span class="shipped">Shipped by me</span></figcaption>
         </figure>
         <figure class="plate w6">
           <div class="stage call" style="--tint:#EEF3FE">
@@ -362,11 +365,12 @@ figcaption b { color: var(--ink); font-weight: 500; }
           <figcaption><b>A voice call in one line.</b> The line shows what Lucie is doing: pick a state to see it. Leave the app and the call goes on, with its status in the Dynamic Island. <span class="shipped">Shipped by me</span></figcaption>
         </figure>
         <figure class="plate">
-          <div class="stage folds">
-            <span class="dev fold closed"><img src="img/lucie-duo-folded.jpg" width="700" height="1018" alt="Lucie on a folded iPhone Duo: one column, with the clock and status in a rail on the right." loading="lazy" decoding="async"></span>
-            <span class="dev fold"><img src="img/lucie-duo-open.jpg" width="1430" height="1006" alt="Lucie on an open iPhone Duo: the steps on the left, the current step on the right." loading="lazy" decoding="async"></span>
+          <div class="stage three multi cards" style="--tint:#EEF3FE">
+            <span class="dev phone"><img src="img/lucie-cards-shop.jpg" width="640" height="1391" alt="Lucie on iPhone, the chat. Asked to find Sony headphones for less, Lucie shows the Amazon price and two cheaper listings." loading="lazy" decoding="async"></span>
+            <span class="dev phone down"><img src="img/lucie-cards-mail.jpg" width="640" height="1391" alt="Lucie on iPhone, the chat. Asked to tell Sarah that Thursday works, Lucie shows the reply with Send and Cancel." loading="lazy" decoding="async"></span>
+            <span class="dev phone"><img src="img/lucie-cards-meal.jpg" width="640" height="1391" alt="Lucie on iPhone, the chat. After &quot;Lunch: a burrito bowl&quot;, Lucie shows the meal with 790 kcal, protein, carbs and fat, and a Log it button." loading="lazy" decoding="async"></span>
           </div>
-          <figcaption><b>Lucie on a foldable.</b> The whole iPhone app adapts to iPhone Duo: one column when folded, two panes when open, and controls that move to the side rail. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>Answers you can act on.</b> In the chat Lucie answers with a card: a cheaper price, a reply ready to send, a lunch with its calories. One tap opens, sends or logs it.</figcaption>
         </figure>
       </div>
     </section>
@@ -451,7 +455,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
     <!-- ============================ Three apps ============================ -->
     <section class="case" aria-label="Mile, Parentsy and Breath Balance">
       <div class="case-head">
-        <div><h2>Three apps from zero</h2><p class="meta">2021 to 2022. Lead Product Designer at Azur.</p></div>
+        <div><h2>Azur Apps</h2><p class="meta">2021 to 2022. Lead Product Designer.</p></div>
         <p class="about">Mile makes walking a game with friends. Parentsy shows a family where everyone is. Breath Balance calms you with breathing, and I made its sounds too. <b>I designed all three from scratch.</b></p>
       </div>
       <div class="plates">
