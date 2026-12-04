@@ -110,8 +110,6 @@ h1 { font-weight: 500; font-size: clamp(2.75rem, 6.6vw, 6rem); line-height: .96;
 .stage.center { align-items: center; padding-bottom: clamp(28px, 4.4vw, 68px); }
 .stage.multi { --pw: clamp(100px, 11.6vw, 172px); gap: clamp(12px, 2vw, 32px); align-items: center; padding-bottom: clamp(28px, 4.4vw, 68px); }
 .stage.multi .down { margin-top: clamp(20px, 2.8vw, 40px); }
-/* three whole phones on a full-width plate: bigger, and the plate grows to fit them */
-.stage.cards { --pw: clamp(110px, 15vw, 224px); height: auto; }
 .dev { color: var(--ink); flex: none; box-shadow: 0 34px 60px -34px rgba(17, 18, 20, .38); }
 .phone { width: var(--pw); padding: calc(var(--pw) * .022); border-radius: calc(var(--pw) * .155); background: var(--bezel); color: var(--bg); }
 .phone img { width: 100%; border-radius: calc(var(--pw) * .135); }
@@ -149,8 +147,6 @@ h1 { font-weight: 500; font-size: clamp(2.75rem, 6.6vw, 6rem); line-height: .96;
 .fold img { height: 100%; width: auto; max-width: none; border-radius: calc(var(--fh) * .066); }
 figcaption { margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 32em; }
 figcaption b { color: var(--ink); font-weight: 500; }
-.shipped { white-space: nowrap; color: var(--ink); }
-.shipped::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin: 0 8px 0 8px; }
 
 .note { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 6vw, 96px); align-items: start; padding-block: clamp(20px, 4vh, 48px); }
 .note h3 { font-weight: 500; font-size: clamp(1.5rem, 2.5vw, 2.125rem); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; max-width: 15em; }
@@ -301,7 +297,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
             <span class="dev window" style="--w:58%"><img src="img/lucie-chat-mac.jpg" width="1600" height="1243" alt="Lucie for Mac, the chat. A morning message with last night&#x27;s sleep, a request to move a meeting, and a card that confirms the new time."></span>
             <span class="dev phone down"><img src="img/lucie-chat-ios.jpg" width="640" height="1391" alt="Lucie on iPhone, the same chat: the sleep card, the request, and the meeting moved to 15:00."></span>
           </div>
-          <figcaption><b>One chat on Mac and iPhone.</b> Lucie starts the morning with how you slept and moves a meeting when you ask. Both platforms move together, feature by feature. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>One chat on Mac and iPhone.</b> Lucie starts the morning with how you slept and moves a meeting when you ask. Both platforms move together, feature by feature.</figcaption>
         </figure>
 
         <figure class="plate w7">
@@ -310,7 +306,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
             <span class="dev phone down"><img src="img/lucie-nutrition-meals.jpg" width="640" height="1391" alt="Lucie on iPhone: the day&#x27;s meals in detail, each dish with its weight and calories." loading="lazy" decoding="async"></span>
             <span class="dev phone"><img src="img/lucie-nutrition-goal.jpg" width="640" height="1391" alt="Lucie on iPhone, the Daily goal page: lose, keep or gain weight, calories a day, and sliders for protein, carbs and fat." loading="lazy" decoding="async"></span>
           </div>
-          <figcaption><b>Nutrition, rebuilt.</b> The day is one card, each meal is one card, and the daily goal is a page you can tune yourself. On iPhone and Mac. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>Nutrition, rebuilt.</b> The day is one card, each meal is one card, and the daily goal is a page you can tune yourself. On iPhone and Mac.</figcaption>
         </figure>
         <figure class="plate w5">
           <div class="stage" style="--tint:var(--dark)">
@@ -320,7 +316,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
               <button type="button" class="switch" aria-pressed="true" aria-label="The reading lamp"></button>
             </span>
           </div>
-          <figcaption><b>The reading lamp.</b> In dark mode a lamp under the Dynamic Island lights the journal page. Tap the phone to switch it off and on. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>The reading lamp.</b> In dark mode a lamp under the Dynamic Island lights the journal page. Tap the phone to switch it off and on.</figcaption>
         </figure>
 
         <div class="note">
@@ -343,7 +339,7 @@ figcaption b { color: var(--ink); font-weight: 500; }
             <span class="dev phone"><img src="img/lucie-habits-tab.jpg" width="640" height="1391" alt="Lucie on iPhone, the Habits tab: the week as day rings, and habits marked with one tap, like Read 5 minutes and the morning stretch." loading="lazy" decoding="async"></span>
             <span class="dev phone down"><img src="img/lucie-habits-read.jpg" width="640" height="1391" alt="Lucie on iPhone, one habit: Read 5 minutes is done today, its history is a grid of days, and how it works says after dinner, and one page on a hard day." loading="lazy" decoding="async"></span>
           </div>
-          <figcaption><b>Goals and habits.</b> One tap marks a habit done. Every habit keeps a history of its days, and on a hard day the smaller version still counts. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>Goals and habits.</b> One tap marks a habit done. Every habit keeps a history of its days, and on a hard day the smaller version still counts.</figcaption>
         </figure>
         <figure class="plate w6">
           <div class="stage call" style="--tint:#EEF3FE">
@@ -362,15 +358,14 @@ figcaption b { color: var(--ink); font-weight: 500; }
               <button type="button" class="hold">Pause</button>
             </div>
           </div>
-          <figcaption><b>A voice call in one line.</b> The line shows what Lucie is doing: pick a state to see it. Leave the app and the call goes on, with its status in the Dynamic Island. <span class="shipped">Shipped by me</span></figcaption>
+          <figcaption><b>A voice call in one line.</b> The line shows what Lucie is doing: pick a state to see it. Leave the app and the call goes on, with its status in the Dynamic Island.</figcaption>
         </figure>
         <figure class="plate">
-          <div class="stage three multi cards" style="--tint:#EEF3FE">
-            <span class="dev phone"><img src="img/lucie-cards-shop.jpg" width="640" height="1391" alt="Lucie on iPhone, the chat. Asked to find Sony headphones for less, Lucie shows the Amazon price and two cheaper listings." loading="lazy" decoding="async"></span>
-            <span class="dev phone down"><img src="img/lucie-cards-mail.jpg" width="640" height="1391" alt="Lucie on iPhone, the chat. Asked to tell Sarah that Thursday works, Lucie shows the reply with Send and Cancel." loading="lazy" decoding="async"></span>
-            <span class="dev phone"><img src="img/lucie-cards-meal.jpg" width="640" height="1391" alt="Lucie on iPhone, the chat. After &quot;Lunch: a burrito bowl&quot;, Lucie shows the meal with 790 kcal, protein, carbs and fat, and a Log it button." loading="lazy" decoding="async"></span>
+          <div class="stage folds">
+            <span class="dev fold closed"><img src="img/lucie-duo-chat-folded.jpg" width="700" height="1018" alt="Lucie on a folded iPhone Duo: the chat in one column, with the clock, menu and search in a rail on the right." loading="lazy" decoding="async"></span>
+            <span class="dev fold"><img src="img/lucie-duo-chat-open.jpg" width="1430" height="1006" alt="Lucie on an open iPhone Duo: the menu stays open as a sidebar on the left, the chat fills the rest, and the rail keeps the menu and search buttons." loading="lazy" decoding="async"></span>
           </div>
-          <figcaption><b>Answers you can act on.</b> In the chat Lucie answers with a card: a cheaper price, a reply ready to send, a lunch with its calories. One tap opens, sends or logs it.</figcaption>
+          <figcaption><b>Lucie on a foldable.</b> The whole iPhone app adapts to iPhone Duo. Folded, it is one column and the controls move to the side rail. Open, the menu becomes a sidebar next to the chat.</figcaption>
         </figure>
       </div>
     </section>
